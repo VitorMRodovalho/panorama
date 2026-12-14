@@ -17,7 +17,7 @@
 # ---------------------------------------------------------------------------
 # Stage 1 — builder
 # ---------------------------------------------------------------------------
-FROM node:24.22.3-trixie-slim@sha256:af02d57b57719b9657a45199a79264a9437940cd55b3c7b3fc99615654f124a0 AS builder
+FROM node:24.24.0-trixie-slim@sha256:dba4ec110a0d6a2f5c030319586a231e634325e344b80577e25f9cbf303aa6f7 AS builder
 
 ENV CI=1
 WORKDIR /repo
@@ -67,7 +67,7 @@ RUN pnpm deploy --filter @panorama/core-api --prod /out
 # ---------------------------------------------------------------------------
 # Stage 2 — runner
 # ---------------------------------------------------------------------------
-FROM node:24.22.3-trixie-slim@sha256:af02d57b57719b9657a45199a79264a9437940cd55b3c7b3fc99615654f124a0 AS runner
+FROM node:24.24.0-trixie-slim@sha256:dba4ec110a0d6a2f5c030319586a231e634325e344b80577e25f9cbf303aa6f7 AS runner
 
 # tini = PID 1 so signals (SIGTERM, SIGINT) propagate to node and shutdown
 # hooks fire (Nest's onModuleDestroy, BullMQ worker.close, Prisma $disconnect).
